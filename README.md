@@ -1,6 +1,6 @@
 # Pencarian Resep Makanan Berdasarkan Bahan Menggunakan Jaccard Similarity
 
-Proyek Ujian Akhir Semester (UAS) mata kuliah **Kecerdasan Buatan** — Program Studi Teknik
+Proyek Ujian Akhir Semester (UAS) mata kuliah **Kecerdasan Buatan**, Program Studi Teknik
 Informatika, Universitas PGRI Madiun.
 
 Sistem menerima daftar bahan yang dimiliki pengguna, lalu mengurutkan resep masakan Indonesia yang
@@ -21,7 +21,7 @@ dibandingkan dengan **Dice** dan **Cosine Similarity (biner)**.
 **Kelompok:** 1
 **Kelas:** 5A Teknik Informatika
 **Mata Kuliah:** Kecerdasan Buatan
-**Topik yang dipilih:** Topik 2 — Similarity Measures (Jaccard Similarity)
+**Topik yang dipilih:** Topik 2: Similarity Measures (Jaccard Similarity)
 
 ---
 
@@ -34,7 +34,7 @@ Pencarian Resep Makanan Berdasarkan Bahan Menggunakan Jaccard Similarity
 ### Latar belakang masalah
 
 Banyak orang membuka kulkas dan mendapati bahan yang tersisa hanya beberapa item: ayam, bawang putih,
-cabai, dan kecap. Aplikasi resep pada umumnya bekerja dengan cara sebaliknya — pengguna mencari nama
+cabai, dan kecap. Aplikasi resep pada umumnya bekerja dengan cara sebaliknya: pengguna mencari nama
 masakan lebih dulu ("ayam kecap"), baru kemudian melihat bahan yang dibutuhkan. Akibatnya pengguna
 harus menebak nama masakan yang bahannya kira-kira tersedia. Cara ini tidak praktis ketika yang
 diketahui justru bahan, bukan nama masakan.
@@ -182,25 +182,25 @@ Query bahan pengguna  →  Preprocessing  →  Himpunan bahan query
 
 ### Alur preprocessing dan pemrosesan data
 
-1. **Membaca CSV** — setiap baris menjadi satu dictionary `{id, nama_resep, kategori, bahan}`.
-2. **Memecah bahan** — kolom `bahan` dipecah dengan pemisah `;` menjadi daftar bahan.
-3. **Normalisasi huruf** — semua bahan diubah ke huruf kecil dan spasinya dirapikan.
-4. **Normalisasi sinonim** — 14 aturan pengganti, misalnya `cabe`/`cabai rawit` → `cabai`,
+1. **Membaca CSV**: setiap baris menjadi satu dictionary `{id, nama_resep, kategori, bahan}`.
+2. **Memecah bahan**: kolom `bahan` dipecah dengan pemisah `;` menjadi daftar bahan.
+3. **Normalisasi huruf**: semua bahan diubah ke huruf kecil dan spasinya dirapikan.
+4. **Normalisasi sinonim**: 14 aturan pengganti, misalnya `cabe`/`cabai rawit` → `cabai`,
    `gula pasir` → `gula`, `gula jawa` → `gula aren`, `minyak goreng` → `minyak`, `kecap manis` → `kecap`,
    `telor` → `telur`, `daging` → `daging sapi`, `santan kelapa` → `santan`.
-5. **Membentuk himpunan** — hasil akhir tiap resep disimpan sebagai `set`, sehingga bahan dobel otomatis hilang.
-6. **Query diperlakukan sama** — bahan yang diketik pengguna melewati langkah 2–5 yang identik.
-7. **Menghitung skor** — Jaccard dihitung untuk setiap resep, lalu diurutkan menurun. Jika skor sama,
+5. **Membentuk himpunan**: hasil akhir tiap resep disimpan sebagai `set`, sehingga bahan dobel otomatis hilang.
+6. **Query diperlakukan sama**: bahan yang diketik pengguna melewati langkah 2–5 yang identik.
+7. **Menghitung skor**: Jaccard dihitung untuk setiap resep, lalu diurutkan menurun. Jika skor sama,
    resep dengan jumlah bahan cocok lebih banyak diletakkan lebih dulu; jika masih sama, diurutkan
    berdasarkan nama resep agar hasil selalu konsisten.
-8. **Menyimpan hasil** — tabel hasil, tabel perbandingan metode, matriks kemiripan, dan gambar
+8. **Menyimpan hasil**: tabel hasil, tabel perbandingan metode, matriks kemiripan, dan gambar
    disimpan ke folder `results/`.
 
 ### Asumsi dan batasan metode
 
 1. Semua bahan dianggap sama penting; "garam" dinilai setara dengan "ikan".
-2. Jumlah bahan diabaikan. Resep 4 bahan yang seluruhnya cocok mendapat skor 1,0 — sama dengan resep
-   8 bahan yang seluruhnya cocok — padahal yang kedua lebih banyak memakai bahan pengguna.
+2. Jumlah bahan diabaikan. Resep 4 bahan yang seluruhnya cocok mendapat skor 1,0, sama dengan resep
+   8 bahan yang seluruhnya cocok, padahal yang kedua lebih banyak memakai bahan pengguna.
 3. Bahan yang sangat umum (bawang putih, bawang merah, garam) membuat hampir semua resep memperoleh
    skor kecil tetapi bukan nol.
 4. Kualitas hasil sangat bergantung pada penulisan bahan. Tanpa normalisasi sinonim, "cabe" dan "cabai"
@@ -223,7 +223,7 @@ Query bahan pengguna  →  Preprocessing  →  Himpunan bahan query
 | `matplotlib` | 3.11.2      | Grafik batang Top-5 dan heatmap matriks kemiripan |
 | `csv`, `os`, `sys` | bawaan Python | Membaca dataset, menulis CSV, mengatur path |
 
-Tidak ada library similarity yang dipakai — rumus Jaccard, Dice, dan Cosine ditulis sendiri agar
+Tidak ada library similarity yang dipakai; rumus Jaccard, Dice, dan Cosine ditulis sendiri agar
 proses perhitungannya terlihat.
 
 ### Petunjuk instalasi
@@ -394,7 +394,7 @@ Cosine  = 4 / √(4 × 8)      = 4 / 5,6569 = 0,7071
 
 Angka ini sama dengan keluaran program (`skor=0.5000`), sehingga rumus pada program terbukti benar.
 
-### Skenario 1 — bahan umum dapur (`ayam, bawang putih, cabai, kecap`)
+### Skenario 1: bahan umum dapur (`ayam, bawang putih, cabai, kecap`)
 
 | Peringkat | Resep            | Kategori   | Jaccard | Bahan cocok | Rasio terpenuhi |
 |-----------|------------------|------------|---------|-------------|-----------------|
@@ -404,7 +404,7 @@ Angka ini sama dengan keluaran program (`skor=0.5000`), sehingga rumus pada prog
 | 4         | Sate Ayam        | Ayam       | 0,4286  | 3           | 75%             |
 | 5         | Sambal Bawang    | Sambal     | 0,2857  | 2           | 50%             |
 
-### Skenario 2 — menambah bahan `gula` (`ayam, bawang putih, cabai, kecap, gula`)
+### Skenario 2: menambah bahan `gula` (`ayam, bawang putih, cabai, kecap, gula`)
 
 | Peringkat | Resep            | Kategori   | Jaccard | Bahan cocok | Rasio terpenuhi |
 |-----------|------------------|------------|---------|-------------|-----------------|
@@ -414,7 +414,7 @@ Angka ini sama dengan keluaran program (`skor=0.5000`), sehingga rumus pada prog
 | 4         | Sate Ayam        | Ayam       | 0,5714  | 4           | 80%             |
 | 5         | Ikan Bakar Kecap | Ikan       | 0,3750  | 3           | 60%             |
 
-### Skenario 3 — olahan ikan berkuah (`ikan, santan, kunyit, serai, daun jeruk`)
+### Skenario 3: olahan ikan berkuah (`ikan, santan, kunyit, serai, daun jeruk`)
 
 | Peringkat | Resep              | Kategori | Jaccard | Bahan cocok | Rasio terpenuhi |
 |-----------|--------------------|----------|---------|-------------|-----------------|
@@ -443,9 +443,9 @@ Matriks 3 query × 30 resep: `results/matriks-similarity.csv` dan `results/matri
 
 ### Visualisasi
 
-- `results/visualisasi.png` — grafik batang lima resep teratas pada tiga skenario.
-- `results/matriks-similarity.png` — heatmap 30 resep × 3 query; makin gelap, makin mirip.
-- `results/alur-sistem.png` — diagram alur kerja sistem.
+- `results/visualisasi.png`: grafik batang lima resep teratas pada tiga skenario.
+- `results/matriks-similarity.png`: heatmap 30 resep × 3 query; makin gelap, makin mirip.
+- `results/alur-sistem.png`: diagram alur kerja sistem.
 
 ### Analisis hasil
 
@@ -469,7 +469,7 @@ kelemahan metode: Rendang Daging (0,3000) berada di atas Pepes Ikan (0,2000) wal
 **Kesesuaian dengan tujuan.** Hasil sudah sesuai tujuan: untuk setiap skenario, resep yang paling
 masuk akal secara dapur berada di peringkat pertama (Ayam Kecap, Ayam Kecap, Gulai Ikan), dan nilai
 program sama dengan hitungan manual (0,5000). Rasio terpenuhi 100% pada ketiga peringkat pertama,
-artinya seluruh bahan pengguna terpakai oleh resep tersebut — inilah informasi yang paling dicari
+artinya seluruh bahan pengguna terpakai oleh resep tersebut. Inilah informasi yang paling dicari
 pengguna, dan Jaccard saja tidak menampilkannya (sebab itu kolomnya kami tambahkan).
 
 **Perbandingan metode.** Urutan peringkat pada ketiga skenario **identik** untuk Jaccard, Dice, dan
@@ -508,7 +508,7 @@ pilihan rumus, melainkan pada irisan bahan yang memang menjadi dasar pencarian.
 ### Kelebihan metode
 
 1. Rumus sederhana dan dapat dihitung manual; hasil mudah diperiksa dan dipertanggungjawabkan.
-2. Tidak butuh pelatihan model maupun data berlabel — cukup daftar bahan.
+2. Tidak butuh pelatihan model maupun data berlabel, cukup daftar bahan.
 3. Nilainya mudah ditafsirkan: 0 = tidak ada bahan sama, 1 = semua bahan sama.
 4. Tahan terhadap bahan dobel, karena data disimpan sebagai himpunan.
 

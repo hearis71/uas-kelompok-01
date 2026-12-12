@@ -44,10 +44,12 @@ def tabel_perbandingan(skenario, query, data, top_n=5):
                 "jaccard": round(j, 4),
                 "dice": round(dice(query, resep["bahan_set"]), 4),
                 "cosine": round(cosine_biner(query, resep["bahan_set"]), 4),
+                "_j": j,
+                "_cocok": len(query & resep["bahan_set"]),
             }
         )
-    hasil.sort(key=lambda r: -r["jaccard"])
-    return hasil[:top_n]
+    hasil.sort(key=lambda r: (-r["_j"], -r["_cocok"], r["nama_resep"]))
+    return [{k: v for k, v in r.items() if not k.startswith("_")} for r in hasil[:top_n]]
 
 
 def simpan_csv(baris, path, kolom):

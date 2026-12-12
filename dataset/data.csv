@@ -5,7 +5,7 @@ id,nama_resep,kategori,bahan
 4,Soto Ayam,Ayam,ayam;bawang merah;bawang putih;kunyit;serai;daun jeruk;kol;telur;soun
 5,Opor Ayam,Ayam,ayam;santan;bawang merah;bawang putih;lengkuas;daun salam;gula;garam
 6,Rendang Daging,Daging,daging sapi;santan;cabai;bawang merah;bawang putih;serai;lengkuas;daun jeruk
-7, Semur Daging,Daging,daging sapi;kecap;bawang merah;bawang putih;gula;garam;kentang
+7,Semur Daging,Daging,daging sapi;kecap;bawang merah;bawang putih;gula;garam;kentang
 8,Sate Ayam,Ayam,ayam;kacang tanah;kecap;bawang merah;bawang putih;gula
 9,Gulai Ikan,Ikan,ikan;santan;cabai;kunyit;serai;daun jeruk;garam
 10,Ikan Bakar Kecap,Ikan,ikan;kecap;bawang merah;bawang putih;jeruk nipis;gula

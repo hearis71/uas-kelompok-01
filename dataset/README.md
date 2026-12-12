@@ -40,16 +40,16 @@ membuat setiap bahan tetap utuh sebagai satu token.
 | Aspek                      | Nilai |
 |----------------------------|-------|
 | Jumlah resep               | 30 |
-| Kategori                   | 10 — Ayam (6), Sayur (6), Tahu Tempe (4), Daging (3), Ikan (3), Dessert (3), Sambal (2), Nasi (1), Mie (1), Sup (1) |
+| Kategori                   | 10: Ayam (6), Sayur (6), Tahu Tempe (4), Daging (3), Ikan (3), Dessert (3), Sambal (2), Nasi (1), Mie (1), Sup (1) |
 | Bahan unik (setelah normalisasi) | 43 |
 | Total pasangan resep–bahan | 188 |
 | Rata-rata bahan per resep  | 6,27 |
-| Bahan terbanyak            | Soto Ayam — 9 bahan |
+| Bahan terbanyak            | Soto Ayam (9 bahan) |
 | Bahan tersedikit           | 5 resep dengan 4 bahan: Tahu Goreng, Bakso Sapi, Bubur Kacang Hijau, Pisang Goreng, Kolak Pisang |
 
 Bahan yang paling sering muncul: bawang putih (22 resep), bawang merah (21), garam (16), cabai (13),
 kecap (9), minyak (9), gula (9), ayam (7). Bahan umum ini membuat hampir semua resep memperoleh skor
-kecil tetapi bukan nol — sifat yang wajar untuk Jaccard.
+kecil tetapi bukan nol, yang merupakan sifat wajar untuk Jaccard.
 
 ## Normalisasi yang diterapkan program
 
@@ -59,10 +59,10 @@ Program (`src/preprocessing.py`) mengubah isi kolom `bahan` sebelum dihitung:
 2. Pencocokan 14 aturan sinonim, antara lain: `cabe`, `cabe merah`, `cabai rawit` → `cabai`;
    `gula pasir` → `gula`; `gula jawa`, `gula merah` → `gula aren`; `minyak goreng` → `minyak`;
    `kecap manis` → `kecap`; `telor` → `telur`; `daging` → `daging sapi`; `santan kelapa` → `santan`;
-   `bawang bombay` → `bawang bombai`.
+   `garam halus` → `garam`; `tempe kedelai` → `tempe`.
 3. Bahan dobel dihapus karena hasilnya disimpan sebagai `set`.
 
-Karena itu bahan unik pada data mentah bisa lebih banyak daripada 43 — angka 43 adalah hasil setelah
+Karena itu bahan unik pada data mentah bisa lebih banyak daripada 43, karena angka 43 adalah hasil setelah
 normalisasi dan penggabungan duplikat.
 
 ## Cara menambah data
