@@ -265,6 +265,8 @@ uas-kelompok-01/
 │   ├── visualisasi.png          # grafik batang Top-5 per skenario
 │   ├── matriks-similarity.png   # heatmap resep × query
 │   └── alur-sistem.png          # diagram alur kerja sistem
+├── docs/
+│   └── Laporan-UAS-Kelompok1.docx   # laporan lengkap (21 halaman) versi Word
 └── screenshots/
     ├── eksekusi-1.png           # eksekusi penuh: statistik + 3 skenario + contoh manual
     ├── eksekusi-2.png           # eksekusi: hasil Skenario 3, perhitungan manual, file tersimpan
