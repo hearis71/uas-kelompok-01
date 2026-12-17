@@ -266,7 +266,8 @@ uas-kelompok-01/
 │   ├── matriks-similarity.png   # heatmap resep × query
 │   └── alur-sistem.png          # diagram alur kerja sistem
 ├── docs/
-│   └── Laporan-UAS-Kelompok1.docx   # laporan lengkap (21 halaman) versi Word
+│   ├── Laporan-UAS-Kelompok1.docx   # laporan lengkap (21 halaman) versi Word
+│   └── Laporan-UAS-Kelompok1.pdf    # laporan lengkap (21 halaman) versi PDF
 └── screenshots/
     ├── eksekusi-1.png           # eksekusi penuh: statistik + 3 skenario + contoh manual
     ├── eksekusi-2.png           # eksekusi: hasil Skenario 3, perhitungan manual, file tersimpan
